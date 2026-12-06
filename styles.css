@@ -154,10 +154,23 @@ header {
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 0.34em;
   min-height: 44px;
-  font-weight: 800;
+  font-size: 1.3rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
   text-decoration: none;
+  color: var(--ink);
+}
+
+/* Subtle gradient accent on "Portfolio" to distinguish it from the name */
+.brand-sub {
+  background: linear-gradient(100deg, var(--c1), var(--c2), var(--c3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 nav {
@@ -877,7 +890,18 @@ footer {
   }
 }
 
-@media (max-width: 480px) {
+/* Responsive navbar brand sizing for screens < 640px */
+@media (max-width: 639px) {
+  .brand {
+    font-size: 1.05rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
   header {
     flex-direction: column;
     align-items: flex-start;
