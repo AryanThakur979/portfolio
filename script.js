@@ -30,20 +30,46 @@
   });
 
   /* Copy portfolio link */
-  d.getElementById("copy").addEventListener("click", function () {
-    var s = d.getElementById("cs");
+  var copyStatus = d.getElementById("cs");
+  function copyUrl(msg) {
     var u = location.href;
     function ok() {
-      s.textContent = "Link copied. Paste it on LinkedIn.";
+      copyStatus.textContent = msg;
     }
     try {
       navigator.clipboard.writeText(u).then(ok, function () {
-        s.textContent = "Copy this link: " + u;
+        copyStatus.textContent = "Copy this link: " + u;
       });
     } catch (e) {
-      s.textContent = "Copy this link: " + u;
+      copyStatus.textContent = "Copy this link: " + u;
     }
+  }
+
+  d.getElementById("copy").addEventListener("click", function () {
+    copyUrl("Link copied. Paste it on LinkedIn.");
   });
+
+  /* Share portfolio via Web Share API with clipboard fallback */
+  var shareBtn = d.getElementById("share");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      var u = location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: d.title,
+          text: "Check out Aryan Bhadoriya's portfolio",
+          url: u
+        }).then(function () {
+          copyStatus.textContent = "Thanks for sharing!";
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyUrl("Link copied. Ready to share.");
+        });
+      } else {
+        copyUrl("Link copied. Ready to share.");
+      }
+    });
+  }
 
   /* Duplicate marquee items only when motion is allowed */
   var mq = d.getElementById("mq");
