@@ -1,41 +1,5 @@
-:root {
-  --bg: #f6f8fe;
-  --panel: #ffffff;
-  --ink: #0d162e;
-  --muted: #3b4967;
-  --line: #d4dcf0;
-  --accent: #2f49e0;
-  --aink: #ffffff;
-  --c1: #5b6cff;
-  --c2: #0ea5c6;
-  --c3: #e04895;
-  --gl: rgba(91, 108, 255, 0.16);
-  --glare: rgba(255, 255, 255, 0.45);
-  --ao: 0.34;
-  --shadow: 0 18px 44px -24px rgba(15, 26, 51, 0.18);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #060914;
-    --panel: #0d142b;
-    --ink: #edf2ff;
-    --muted: #a3b4da;
-    --line: #1e2a4d;
-    --accent: #859bff;
-    --aink: #060914;
-    --c1: #6d7cff;
-    --c2: #22d3ee;
-    --c3: #f472b6;
-    --gl: rgba(109, 124, 255, 0.22);
-    --glare: rgba(255, 255, 255, 0.1);
-    --ao: 0.52;
-    --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
-    color-scheme: dark;
-  }
-}
-
+/* Default theme is dark; OS prefers-color-scheme is intentionally ignored */
+:root,
 :root[data-theme="dark"] {
   --bg: #060914;
   --panel: #0d142b;
@@ -52,6 +16,25 @@
   --ao: 0.52;
   --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
   color-scheme: dark;
+}
+
+/* Light theme is only active when explicitly chosen via the toggle button */
+:root[data-theme="light"] {
+  --bg: #f6f8fe;
+  --panel: #ffffff;
+  --ink: #0d162e;
+  --muted: #3b4967;
+  --line: #d4dcf0;
+  --accent: #2f49e0;
+  --aink: #ffffff;
+  --c1: #5b6cff;
+  --c2: #0ea5c6;
+  --c3: #e04895;
+  --gl: rgba(91, 108, 255, 0.16);
+  --glare: rgba(255, 255, 255, 0.45);
+  --ao: 0.34;
+  --shadow: 0 18px 44px -24px rgba(15, 26, 51, 0.18);
+  color-scheme: light;
 }
 
 *,

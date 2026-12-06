@@ -6,11 +6,11 @@
 
   d.getElementById("yr").textContent = new Date().getFullYear();
 
-  /* Theme toggle with localStorage */
+  /* Theme toggle: dark by default, ignores OS preference, persists in localStorage */
   var themeBtn = d.getElementById("theme");
   function syncThemeBtn() {
-    var cur = r.getAttribute("data-theme");
-    var isDark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var cur = r.getAttribute("data-theme") || "dark";
+    var isDark = cur !== "light";
     themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
     var metaTheme = d.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
@@ -20,12 +20,11 @@
   syncThemeBtn();
 
   themeBtn.addEventListener("click", function () {
-    var cur = r.getAttribute("data-theme");
-    var isDark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    var next = isDark ? "light" : "dark";
+    var cur = r.getAttribute("data-theme") || "dark";
+    var next = cur === "light" ? "dark" : "light";
     r.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("pf-theme", next);
+      localStorage.setItem("theme", next);
     } catch (e) {}
     syncThemeBtn();
   });
@@ -339,9 +338,8 @@
     }
 
     function starColor() {
-      var cur = r.getAttribute("data-theme");
-      var isDark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-      return isDark ? "163, 180, 218" : "70, 86, 120";
+      var cur = r.getAttribute("data-theme") || "dark";
+      return cur !== "light" ? "163, 180, 218" : "70, 86, 120";
     }
 
     function drawStars() {
