@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aryan-bhadoriya.vercel.app/sitemap.xml
+Sitemap: https://portfolio-ten-ashy-92.vercel.app/sitemap.xml
