@@ -113,7 +113,8 @@
     ["whoami", "aryan bhadoriya"],
     ["cat languages.txt", "java, c++, python"],
     ["cat learning.txt", "llm apis, prompt design, ai apps"],
-    ["open codeforge", "live: shipped and still improving"]
+    ["open codeforge", "live: shipped and still improving"],
+    ["open samasyahub", "live: global problem-sharing platform"]
   ];
   var termEl = d.getElementById("term");
   function renderRow(idx, instant) {
